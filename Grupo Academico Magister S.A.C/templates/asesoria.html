@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesoría | Grupo Académico Magister S.A.C.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        magister: {
+                            blue: '#0F2547',
+                            dark: '#0A1931',
+                            light: '#1B3A6B',
+                            gold: '#D4A017',
+                            goldHover: '#B88A12',
+                            goldLight: '#FBF5E6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para transiciones suaves del acordeón y tabs */
+        .accordion-content {
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .hero-pattern {
+            background-color: #0F2547;
+            background-image: radial-gradient(rgba(212, 160, 23, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Carrusel del inicio */
+        .hero-foto { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1s; }
+        .hero-foto.activa { opacity:1; }
+        .hero-frase { grid-area:1/1; opacity:0; visibility:hidden; transition:opacity .7s, visibility .7s; }
+        .hero-frase.activa { opacity:1; visibility:visible; }
+        .hero-punto { padding:10px 6px; }
+        .hero-punto::before { content:""; display:block; width:12px; height:12px; border-radius:99px; border:2px solid #D4A017; }
+        .hero-punto.activa::before { background:#D4A017; }
+        @media (prefers-reduced-motion: reduce) { .hero-foto, .hero-frase { transition:none; } }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+{% include "_cabecera.html" %}
+<main class="pt-20">
+<section class="bg-magister-blue text-white py-14"><div class="max-w-5xl mx-auto px-4"><h1 class="text-3xl sm:text-5xl font-extrabold mb-4">Asesoría de tesis</h1><p class="text-slate-200 max-w-2xl">Qué hacemos nosotros, qué te toca hacer a ti y cómo se prepara una tesis, con énfasis en Derecho. La investigación y la autoría son tuyas.</p></div></section>
+<section class="py-14"><div class="max-w-5xl mx-auto px-4"><h2 class="text-2xl sm:text-3xl font-extrabold text-magister-blue mb-3">El camino de tu tesis</h2><p class="text-slate-600 mb-8 max-w-2xl">Las etapas habituales. El orden y los nombres pueden variar según tu universidad.</p><ol class="divide-y divide-slate-200"><li class="grid md:grid-cols-3 gap-2 md:gap-6 py-5"><h3 class="font-bold text-magister-blue">1. Tema y problema</h3><p class="text-sm text-slate-600"><strong class="block text-slate-800">Nosotros</strong>Planteamos preguntas para delimitar un tema viable.</p><p class="text-sm text-slate-600"><strong class="block text-slate-800">Tú</strong>Elegir el tema, leer sobre él y explicar qué problema quieres resolver.</p></li><li class="grid md:grid-cols-3 gap-2 md:gap-6 py-5"><h3 class="font-bold text-magister-blue">2. Proyecto de tesis</h3><p class="text-sm text-slate-600"><strong class="block text-slate-800">Nosotros</strong>Revisamos la coherencia entre problema, objetivos, hipótesis y método.</p><p class="text-sm text-slate-600"><strong class="block text-slate-800">Tú</strong>Redactar tu proyecto y presentarlo a tu facultad.</p></li><li class="grid md:grid-cols-3 gap-2 md:gap-6 py-5"><h3 class="font-bold text-magister-blue">3. Marco teórico</h3><p class="text-sm text-slate-600"><strong class="block text-slate-800">Nosotros</strong>Orientamos la búsqueda de fuentes y la forma de citarlas.</p><p class="text-sm text-slate-600"><strong class="block text-slate-800">Tú</strong>Leer las fuentes, analizarlas y escribir con tus propias palabras.</p></li><li class="grid md:grid-cols-3 gap-2 md:gap-6 py-5"><h3 class="font-bold text-magister-blue">4. Trabajo de campo y resultados</h3><p class="text-sm text-slate-600"><strong class="block text-slate-800">Nosotros</strong>Ayudamos a diseñar instrumentos y a entender el análisis.</p><p class="text-sm text-slate-600"><strong class="block text-slate-800">Tú</strong>Recoger datos reales, con consentimiento de los participantes, e interpretarlos.</p></li><li class="grid md:grid-cols-3 gap-2 md:gap-6 py-5"><h3 class="font-bold text-magister-blue">5. Discusión y conclusiones</h3><p class="text-sm text-slate-600"><strong class="block text-slate-800">Nosotros</strong>Comentamos tus borradores y señalamos vacíos.</p><p class="text-sm text-slate-600"><strong class="block text-slate-800">Tú</strong>Sostener tu postura y responder a los objetivos.</p></li><li class="grid md:grid-cols-3 gap-2 md:gap-6 py-5"><h3 class="font-bold text-magister-blue">6. Sustentación</h3><p class="text-sm text-slate-600"><strong class="block text-slate-800">Nosotros</strong>Hacemos simulacros con preguntas de jurado.</p><p class="text-sm text-slate-600"><strong class="block text-slate-800">Tú</strong>Dominar tu investigación y exponerla.</p></li></ol></div></section>
+<section id="derecho" class="py-14 bg-slate-50"><div class="max-w-5xl mx-auto px-4"><h2 class="text-2xl sm:text-3xl font-extrabold text-magister-blue mb-3">Tesis en Derecho</h2><p class="text-slate-600 mb-8 max-w-2xl">Para el título de abogado se requiere el grado de bachiller y aprobar una tesis o un trabajo de suficiencia profesional (Ley Universitaria 30220, modificada por la Ley 31803). El bachiller y el título se obtienen en la misma universidad.</p>
+<div class="grid md:grid-cols-3 gap-4 mb-10"><div class="bg-white border border-slate-200 rounded-2xl p-6"><h3 class="font-bold text-magister-blue mb-2">Dogmática jurídica</h3><p class="text-sm text-slate-600">Analiza normas, doctrina y principios. Ejemplo: vacíos o contradicciones en una figura del Código Civil.</p></div><div class="bg-white border border-slate-200 rounded-2xl p-6"><h3 class="font-bold text-magister-blue mb-2">Sociojurídica</h3><p class="text-sm text-slate-600">Estudia cómo se aplica una norma en la realidad, con encuestas, entrevistas o expedientes.</p></div><div class="bg-white border border-slate-200 rounded-2xl p-6"><h3 class="font-bold text-magister-blue mb-2">Análisis de casos y jurisprudencia</h3><p class="text-sm text-slate-600">Examina cómo resuelven los tribunales un problema y con qué criterios.</p></div></div>
+<div class="grid md:grid-cols-3 gap-8">
+<div><h3 class="font-bold text-magister-blue mb-3">Temas por área</h3><ul class="list-disc pl-5 space-y-2 text-sm text-slate-700"><li>Constitucional: derechos fundamentales y amparo.</li><li>Penal y procesal penal: prisión preventiva y prueba.</li><li>Civil y familia: contratos, propiedad y alimentos.</li><li>Laboral: despido y teletrabajo.</li><li>Administrativo: procedimiento sancionador.</li></ul></div>
+<div><h3 class="font-bold text-magister-blue mb-3">Estructura habitual</h3><ul class="list-disc pl-5 space-y-2 text-sm text-slate-700"><li>Planteamiento del problema y justificación.</li><li>Objetivos e hipótesis o supuestos.</li><li>Antecedentes y marco teórico, con derecho comparado si aporta.</li><li>Metodología.</li><li>Resultados y discusión.</li><li>Conclusiones, recomendaciones y, si corresponde, propuesta legislativa.</li><li>Referencias y anexos.</li></ul></div>
+<div><h3 class="font-bold text-magister-blue mb-3">Qué debes tener a la mano</h3><ul class="list-disc pl-5 space-y-2 text-sm text-slate-700"><li>Reglamento de grados y títulos de tu facultad.</li><li>Esquema y norma de citado que exige.</li><li>Líneas de investigación aprobadas.</li><li>Normas y sentencias sobre tu tema, en su versión vigente.</li><li>Observaciones de tu asesor o jurado, si ya las tienes.</li></ul></div></div>
+<a href="/contacto" class="inline-block mt-10 bg-magister-gold text-magister-blue font-bold px-6 py-3 rounded-xl">Consultar sobre mi tesis</a></div></section>
+</main>
+{% include "_pie.html" %}
+</body>
+</html>
