@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mensajes</title>
+<style>body{font-family:system-ui;margin:24px;color:#0F2547}div{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#0F2547;color:#D4A017}</style>
+<h1>Mensajes recibidos</h1><div><table><tr>{% for c in columnas %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for f in filas %}<tr>{% for v in f %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table></div></html>
