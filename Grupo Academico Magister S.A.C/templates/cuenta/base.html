@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block titulo %}{% endblock %} | Grupo Académico Magister S.A.C.</title><script src="https://cdn.tailwindcss.com"></script><script src="{{ url_for('static', filename='main.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="bg-[#0F2547]">
+<iframe src="/" tabindex="-1" aria-hidden="true" class="fixed inset-0 w-full h-full border-0 pointer-events-none blur-sm"></iframe>
+<main class="relative min-h-screen flex items-center justify-center p-4 bg-[#0B1933]/70">
+<div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl">
+<div class="bg-[#0F2547] text-white p-5 flex justify-between items-center"><h1 class="font-extrabold text-xl">{{ self.titulo() }}</h1><a href="/" aria-label="Cerrar" class="text-2xl">&times;</a></div>
+<div class="p-6 space-y-4">
+{% if error %}<p role="alert" class="p-3 rounded-xl bg-red-50 text-red-700 text-sm">{{ error }}</p>{% endif %}
+{% block cuerpo %}{% endblock %}
+</div></div></main></body></html>
