@@ -1,0 +1,9 @@
+{% extends "base_auth.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block cuerpo %}
+<form method="post" class="space-y-4"><input type="hidden" name="token" value="{{ session.token }}">
+<label class="block text-sm font-bold">Correo<input name="correo" type="email" required class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<label class="block text-sm font-bold">Contraseña<input name="clave" type="password" required class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<button class="w-full py-3 rounded-xl bg-[#0F2547] text-white font-bold">Ingresar</button></form>
+<p class="text-sm text-center">¿No tienes cuenta? <a href="/registro" class="font-bold underline">Regístrate</a></p>
+{% endblock %}

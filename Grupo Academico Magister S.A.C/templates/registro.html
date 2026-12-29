@@ -1,0 +1,11 @@
+{% extends "base_auth.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block cuerpo %}
+<form method="post" class="space-y-4"><input type="hidden" name="token" value="{{ session.token }}">
+<label class="block text-sm font-bold">Nombre completo<input name="nombre" required maxlength="120" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<label class="block text-sm font-bold">Correo<input name="correo" type="email" required maxlength="120" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<label class="block text-sm font-bold">Contraseña (mínimo 8)<input name="clave" type="password" minlength="8" required class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<label class="block text-sm font-bold">Soy<select name="rol" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"><option value="estudiante">Estudiante</option><option value="especialista">Especialista (requiere aprobación)</option></select></label>
+<button class="w-full py-3 rounded-xl bg-[#0F2547] text-white font-bold">Registrarme</button></form>
+<p class="text-sm text-center">¿Ya tienes cuenta? <a href="/login" class="font-bold underline">Inicia sesión</a></p>
+{% endblock %}
