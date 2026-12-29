@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Grupo Académico Magister S.A.C.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        magister: {
+                            blue: '#0F2547',
+                            dark: '#0A1931',
+                            light: '#1B3A6B',
+                            gold: '#D4A017',
+                            goldHover: '#B88A12',
+                            goldLight: '#FBF5E6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para transiciones suaves del acordeón y tabs */
+        .accordion-content {
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .hero-pattern {
+            background-color: #0F2547;
+            background-image: radial-gradient(rgba(212, 160, 23, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+<header class="fixed top-0 left-0 right-0 z-50 bg-magister-blue/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="/#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-magister-gold flex items-center justify-center text-magister-blue shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div class="flex flex-col"><span class="text-white font-extrabold text-sm sm:text-base leading-tight">Grupo Académico</span><span class="text-magister-gold font-bold text-xs sm:text-sm tracking-wide">Magister S.A.C.</span></div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+                    <a href="/#inicio" class="hover:text-magister-gold transition-colors">Inicio</a>
+                    <a href="/asesoria" class="hover:text-magister-gold transition-colors">Asesoría</a>
+                    <a href="/indice" class="hover:text-magister-gold transition-colors">Índice</a>
+                    <a href="/tarifas" class="hover:text-magister-gold transition-colors">Tarifario</a>
+                    <a href="/contacto" class="hover:text-magister-gold transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón Iniciar Sesión, WhatsApp & Menú Móvil -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    {% if g.user %}{% include "menu.html" %}{% else %}<button onclick="location.href='/login'" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-magister-gold/50 text-magister-gold font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span class="hidden sm:inline">Iniciar Sesión</span>
+                        <span class="sm:hidden">Portal</span>
+                    </button>{% endif %}
+                    <a href="https://wa.me/51999999999?text=Hola%20Grupo%20Acad%C3%A9mico%2C%20deseo%20una%20evaluaci%C3%B3n%20gratuita%20para%20mi%20investigaci%C3%B3n." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-magister-dark border-t border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="/#inicio" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-magister-gold font-medium">Inicio</a>
+            <a href="/asesoria" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-magister-gold font-medium">Asesoría</a>
+            <a href="/indice" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-magister-gold font-medium">Índice</a>
+            <a href="/tarifas" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-magister-gold font-medium">Tarifario</a>
+            <a href="/contacto" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-magister-gold font-medium">Contacto</a>
+            {% if g.user %}<p class="px-4 pt-3 text-white font-bold">{{ g.user.nombre }}</p><a href="/panel" class="block px-4 py-2 text-[#D4A017] font-bold">Panel</a><form method="post" action="/salir"><input type="hidden" name="token" value="{{ session.token }}"><button class="px-4 py-2 text-red-300 font-bold">Cerrar sesión</button></form>{% else %}<button onclick="location.href='/login'" class="flex items-center justify-center gap-2 w-full mt-2 bg-magister-gold text-magister-blue font-bold py-3 rounded-xl">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Iniciar Sesión (Portal)
+            </button>{% endif %}
+            <a href="https://wa.me/51999999999?text=Hola%20Grupo%20Acad%C3%A9mico%2C%20deseo%20una%20evaluaci%C3%B3n%20gratuita." 
+               target="_blank" 
+               class="flex items-center justify-center gap-2 w-full mt-2 bg-emerald-600 text-white font-semibold py-3 rounded-xl">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                WhatsApp Directo
+            </a>
+        </div>
+    </header>
+<main class="pt-28 pb-16 bg-slate-50">
+<div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-8 items-start">
+{% if puede %}<form method="post" action="/contacto" class="lg:col-span-3 bg-white border-2 border-magister-gold rounded-3xl shadow-lg p-6 sm:p-8 space-y-5">
+<h1 class="text-3xl font-extrabold text-magister-blue">Envíanos un mensaje</h1>
+{% if ok %}<p role="status" class="p-4 rounded-xl bg-emerald-50 text-emerald-800">Mensaje enviado. Te responderemos pronto.</p>{% endif %}
+{% if error %}<p role="alert" class="p-4 rounded-xl bg-red-50 text-red-800">{{ error }}</p>{% endif %}
+<input type="hidden" name="token" value="{{ token }}"><input name="website" class="hidden" tabindex="-1" autocomplete="off">
+<div class="grid sm:grid-cols-2 gap-5"><label class="block text-sm text-magister-blue font-medium">Nombre completo *<input name="nombre" type="text" required maxlength="120"  class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none"></label><label class="block text-sm text-magister-blue font-medium">Apellido *<input name="apellido" type="text" required maxlength="120"  class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none"></label><label class="block text-sm text-magister-blue font-medium">Teléfono / Celular *<input name="telefono" type="tel" required maxlength="120"  class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none"></label></div>
+<label class="block text-sm text-magister-blue font-medium">Carrera que estudias *<select name="carrera" required class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white"><option value="">Selecciona tu carrera</option>{% for c in carreras.values() %}<option{% if (request.form.get("carrera") or (carrera and carrera.nombre)) == c.nombre %} selected{% endif %}>{{ c.nombre }}</option>{% endfor %}<option>Otra carrera</option></select></label>
+<label class="block text-sm text-magister-blue font-medium">Asunto *<select name="asunto" required class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white"><option value="">Seleccione un asunto</option><option{% if tema and tema.asunto == "Tesis de pregrado" %} selected{% endif %}>Tesis de pregrado</option><option{% if tema and tema.asunto == "Tesis de maestría" %} selected{% endif %}>Tesis de maestría</option><option{% if tema and tema.asunto == "Tesis doctoral" %} selected{% endif %}>Tesis doctoral</option><option{% if tema and tema.asunto == "Segunda especialidad" %} selected{% endif %}>Segunda especialidad</option><option{% if tema and tema.asunto == "Análisis estadístico" %} selected{% endif %}>Análisis estadístico</option><option{% if tema and tema.asunto == "Postulación como especialista" %} selected{% endif %}>Postulación como especialista</option><option{% if tema and tema.asunto == "Otra consulta" %} selected{% endif %}>Otra consulta</option></select></label>
+<label class="block text-sm text-magister-blue font-medium">Mensaje *<textarea name="mensaje" rows="6" required maxlength="3000" class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white">{{ request.form.get("mensaje") or mensaje }}</textarea></label>
+<label class="flex gap-2 text-sm"><input type="checkbox" name="acepto" required> Acepto la política de privacidad y el tratamiento de mis datos personales *</label>
+<details class="text-sm text-slate-600"><summary class="cursor-pointer text-magister-light underline">Leer la política de privacidad</summary><p class="mt-2">Grupo Académico Magister S.A.C. usa estos datos solo para responder tu consulta y no los vende a terceros. Puedes pedir su corrección o eliminación por nuestros canales de contacto.</p></details>
+<button class="w-full bg-magister-blue hover:bg-magister-light text-white font-bold py-3.5 rounded-xl"><i class="fa-solid fa-paper-plane text-magister-gold mr-2"></i>Enviar mensaje</button>
+</form>{% else %}<div class="lg:col-span-3 bg-white border-2 border-magister-gold rounded-3xl p-8 space-y-4"><h1 class="text-3xl font-extrabold text-magister-blue">Envíanos un mensaje</h1>{% if g.user %}<p>El administrador responde las dudas desde su panel.</p><a href="/panel?v=dudas" class="inline-block underline font-bold">Ir a Dudas</a>{% else %}{% if mensaje %}<p class="p-4 rounded-xl bg-magister-goldLight">{{ mensaje }}</p><a href="https://wa.me/51999999999?text={{ mensaje|urlencode }}" target="_blank" rel="noopener" class="inline-block bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl">Enviar por WhatsApp</a>{% endif %}<p>Para enviar una consulta desde la web necesitas iniciar sesión.</p><a href="/login" class="inline-block bg-magister-blue text-white font-bold px-6 py-3 rounded-xl">Iniciar sesión</a> <a href="/registro" class="ml-3 underline font-bold">Crear cuenta</a>{% endif %}</div>{% endif %}
+<aside class="lg:col-span-2 bg-magister-blue text-white rounded-3xl p-6 space-y-4 border-b-4 border-magister-gold">
+<h2 class="text-xl font-bold">Visítanos</h2><a href="https://www.google.com/maps/search/?api=1&query=Jr.%20Carabaya%201128%2C%20Cercado%20de%20Lima" target="_blank" rel="noopener" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/15 hover:border-magister-gold transition"><i class="fa-solid fa-location-dot text-2xl text-magister-gold group-hover:scale-110 transition-transform"></i><span>Jr. Carabaya N° 1128 – Of. 215, Cercado de Lima, Perú</span></a>
+<a href="mailto:estudioacademiamagister@gmail.com" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/15 hover:border-magister-gold transition"><i class="fa-solid fa-envelope text-2xl text-magister-gold group-hover:scale-110 transition-transform"></i><span class="break-all">estudioacademiamagister@gmail.com</span></a>
+</aside></div></main>
+<section class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-magister-gold font-bold text-sm uppercase tracking-wider">Resolvemos tus dudas</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-magister-blue mt-2">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Pregunta 1 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-magister-blue hover:text-magister-gold transition-colors">
+                        <span>¿Cómo sé que es seguro?</span>
+                        <i class="accordion-icon fa-solid fa-chevron-down text-magister-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                            Es totalmente válido que tomes precauciones. Somos una empresa formal constituida en Perú con oficina física en el Cercado de Lima (Jr. Carabaya N° 1128 – Of. 215). Antes de que realices cualquier abono, firmamos un Contrato de Prestación de Servicios y Confidencialidad donde se detallan las fechas de entrega, el porcentaje de Turnitin garantizado y nuestros compromisos.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-magister-blue hover:text-magister-gold transition-colors">
+                        <span>¿Por qué elegir un servicio formal frente a opciones muy baratas?</span>
+                        <i class="accordion-icon fa-solid fa-chevron-down text-magister-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                            En el mercado existen opciones muy económicas que suelen usar inteligencia artificial sin filtro o reciclar trabajos que luego son rechazados en el Turnitin o por el jurado, haciéndote perder tiempo y dinero. En Grupo Académico Magister S.A.C. te asignamos un especialista de tu carrera, entregamos reporte Turnitin oficial y cubrimos las correcciones de tu asesor hasta su aprobación.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-magister-blue hover:text-magister-gold transition-colors">
+                        <span>¿Cómo son los pagos?</span>
+                        <i class="accordion-icon fa-solid fa-chevron-down text-magister-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                            Manejamos un cronograma flexible y transparente por avances: <strong>40%</strong> a la firma del contrato para iniciar el servicio, <strong>30%</strong> contra la entrega del avance intermedio (Marco Teórico / Metodología) y el <strong>30%</strong> restante previo al envío de la versión final completa y el reporte de similitud Turnitin. Si necesitas mayor comodidad, podemos evaluar un esquema en cuotas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<footer id="contacto" class="bg-magister-dark text-slate-300 pt-16 pb-10 border-t-4 border-magister-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- Columna 1: Marca -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-magister-gold flex items-center justify-center text-magister-blue">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <div class="flex flex-col"><span class="text-white font-extrabold text-sm sm:text-base leading-tight">Grupo Académico</span><span class="text-magister-gold font-bold text-xs sm:text-sm tracking-wide">Magister S.A.C.</span></div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Centro especializado en asesoría metodológica personalizada, acompañamiento de investigación y análisis estadístico para Pregrado y Posgrado en todo el Perú.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        <strong class="text-magister-gold">Liderazgo Académico:</strong><br>
+                        Abg. Lisbet Mary Turpo Mamani
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="/#inicio" class="hover:text-magister-gold transition-colors">Inicio</a></li>
+                        <li><a href="/asesoria" class="hover:text-magister-gold transition-colors">Asesoría</a></li>
+                        <li><a href="/indice" class="hover:text-magister-gold transition-colors">Índice</a></li>
+                        <li><a href="/tarifas" class="hover:text-magister-gold transition-colors">Tarifario</a></li>
+                        <li><a href="/contacto" class="hover:text-magister-gold transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto y Ubicación -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Ubicación y Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://www.google.com/maps/dir/?api=1&destination=Jr.%20Carabaya%201128%2C%20Cercado%20de%20Lima%2C%20Lima%2C%20Per%C3%BA" target="_blank" rel="noopener" class="flex items-start gap-3 hover:text-magister-gold"><i class="fa-solid fa-location-dot text-magister-gold mt-1"></i><span>Jr. Carabaya N° 1128 – Of. 215,<br>Cercado de Lima, Perú</span></a></li>
+                        
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-magister-gold"></i><a href="mailto:estudioacademiamagister@gmail.com" class="hover:text-magister-gold transition-colors break-all">estudioacademiamagister@gmail.com</a></li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            <a href="https://wa.me/51999999999?text=Hola%20Grupo%20Acad%C3%A9mico%2C%20solicito%20informaci%C3%B3n." target="_blank" class="hover:text-emerald-400 transition-colors font-semibold">Atención directa por WhatsApp</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-slate-500">
+                <p>&copy; 2026 Grupo Académico Magister S.A.C. Todos los derechos reservados. | Asesoría Metodológica y Acompañamiento de Investigación.</p>
+            </div>
+        </div>
+    </footer>
+<script>
+document.getElementById('mobile-menu-btn').onclick=()=>document.getElementById('mobile-menu').classList.toggle('hidden');
+document.querySelectorAll('.accordion-btn').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('active'));
+</script>
+</body></html>

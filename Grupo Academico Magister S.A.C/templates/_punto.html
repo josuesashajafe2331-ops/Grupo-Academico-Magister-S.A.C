@@ -1,0 +1,16 @@
+<section id="punto" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-magister-blue mb-3">¿En qué punto está tu tesis?</h2>
+    <p class="text-slate-600 mb-12">Elige tu situación y cuéntanos tu caso.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for clave, t in temas.items() %}
+      <a href="/contacto?tema={{ clave }}" class="flex flex-col items-center bg-white border border-slate-200 rounded-2xl p-7 hover:border-magister-gold hover:shadow-xl transition">
+        <span class="w-14 h-14 rounded-2xl bg-magister-blue text-magister-gold flex items-center justify-center text-2xl mb-5"><i class="fa-solid {{ t.icono }}"></i></span>
+        <h3 class="font-bold text-magister-blue mb-2">{{ t.titulo }}</h3>
+        <p class="text-sm text-slate-600 mb-5 flex-grow">{{ t.texto }}</p>
+        <span class="text-sm font-bold text-magister-blue">Qué haremos en tu caso <i class="fa-solid fa-arrow-right text-magister-gold"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
