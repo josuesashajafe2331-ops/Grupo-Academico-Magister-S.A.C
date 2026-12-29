@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi panel | Grupo Académico Magister S.A.C.</title><script src="https://cdn.tailwindcss.com"></script>
+<style type="text/tailwindcss">.caja{@apply bg-white rounded-2xl border border-slate-200 shadow-sm p-5}.campo{@apply border border-slate-300 rounded-lg px-3 py-2}.btn{@apply bg-[#0F2547] text-white font-bold rounded-lg px-4 py-2}td,th{@apply px-3 py-2 whitespace-nowrap text-left}</style></head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-[#0F2547] text-white"><div class="max-w-7xl mx-auto p-4 flex flex-wrap gap-4 items-center justify-between">
+<a href="/" class="font-extrabold leading-tight">Grupo Académico<br><span class="text-[#D4A017]">Magister S.A.C.</span></a>
+<nav class="flex gap-4 items-center"><a href="/">Inicio</a><a href="/contacto">Contacto</a>{% include "menu.html" %}</nav></div></header>
+<main class="max-w-7xl mx-auto p-4 space-y-5">
+{% macro tk(id='') %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="id" value="{{ id }}">{% endmacro %}
+{% macro s(n) %}S/ {{ '{:,.2f}'.format(n) }}{% endmacro %}
+{% macro chat(d, vista='') %}<article class="caja space-y-2"><p class="font-bold">{{ d.asunto }} · {{ d.nombre }} {{ d.apellido }}</p><p class="text-xs text-slate-500">{{ d.correo }} · {{ d.telefono }}</p><p class="whitespace-pre-line">{{ d.mensaje }}</p>
+{% for r in d.chat %}<p class="rounded-lg p-2 {{ 'bg-emerald-50' if r.de_admin else 'bg-slate-100' }}"><b>{{ 'Administración' if r.de_admin else d.nombre }}:</b> {{ r.texto }}</p>{% endfor %}
+{% if d.usuario_id %}<form method="post" action="/responder" class="flex gap-2">{{ tk(d.id) }}<input type="hidden" name="vista" value="{{ vista }}"><input name="texto" required maxlength="3000" placeholder="Escribe tu respuesta" class="campo flex-1 min-w-0"><button class="btn">Enviar</button></form>{% else %}<p class="text-sm text-slate-500">Mensaje sin cuenta: responde por correo.</p>{% endif %}</article>{% endmacro %}
+{% macro avances(v, editar) %}<h3 class="font-bold">Avance de entregables</h3>
+{% for a in v.avances %}<div class="flex justify-between gap-2 rounded-xl p-3 border {{ 'bg-emerald-50' if a.estado=='Entregado' else 'bg-amber-50' if a.estado=='En revisión' else 'bg-slate-50' }}"><span>{{ a.texto }} — <b>{{ a.estado }}</b></span>{% if editar %}<form method="post" action="/avance/quitar">{{ tk(a.id) }}<input type="hidden" name="venta" value="{{ v.id }}"><button class="text-red-700 text-sm">Quitar</button></form>{% endif %}</div>
+{% else %}<p class="text-sm text-slate-500">Aún no hay avances.</p>{% endfor %}
+{% if editar %}<form method="post" action="/avance/agregar" class="flex flex-wrap gap-2">{{ tk() }}<input type="hidden" name="venta" value="{{ v.id }}"><input name="texto" required maxlength="300" placeholder="Nuevo avance" class="campo flex-1"><select name="estado" class="campo">{% for e in estados %}<option>{{ e }}</option>{% endfor %}</select><button class="btn">Agregar</button></form>{% endif %}{% endmacro %}
+
+{% if u.rol=='admin' %}
+<nav class="grid grid-cols-3 gap-3">{% for k,n in [('ventas','Ventas'),('dudas','Dudas'),('permisos','Permisos')] %}
+<a href="/panel?v={{ k }}" class="rounded-2xl border p-5 text-center font-extrabold {{ 'bg-[#0F2547] text-[#D4A017]' if vista==k else 'bg-white text-[#0F2547]' }}">{{ n }}</a>{% endfor %}</nav>
+{% if vista=='ventas' %}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">{% for k,n in totales.items() %}<div class="caja"><p class="text-xs font-bold uppercase text-slate-500">{{ n }}</p><p class="text-2xl font-extrabold text-[#0F2547]">{{ s(montos.get(k, 0)) }}</p></div>{% endfor %}</div>
+<details class="caja"><summary class="cursor-pointer font-bold">Agregar o editar montos</summary><form method="post" action="/admin/totales" class="grid sm:grid-cols-4 gap-3 mt-3">{{ tk() }}{% for k,n in totales.items() %}<label class="text-xs font-bold">{{ n }}<input name="{{ k }}" type="number" step="0.01" value="{{ montos.get(k, 0) }}" class="campo w-full"></label>{% endfor %}<button class="btn">Guardar montos</button></form></details>
+<form method="post" action="/admin/venta" class="caja flex flex-wrap gap-2">{{ tk() }}
+<select name="cliente" required class="campo"><option value="">Cliente registrado</option>{% for x in usuarios if x.rol=='estudiante' %}<option value="{{ x.id }}">{{ x.nombre }} ({{ x.correo }})</option>{% endfor %}</select>
+<select name="operario" class="campo"><option value="">Directo (sin operario)</option>{% for x in usuarios if x.rol=='especialista' and x.aprobado %}<option value="{{ x.id }}">{{ x.nombre }}</option>{% endfor %}</select>
+<input name="servicio" required placeholder="Servicio" class="campo"><input name="precio" type="number" min="1" step="0.01" required placeholder="Precio S/" class="campo"><button class="btn">Agregar proyecto</button></form>
+<h2 class="font-extrabold">Proyectos y comisiones</h2>
+{% for v in ventas %}<section class="caja space-y-3"><div class="flex justify-between gap-2"><p class="font-bold">PRJ-{{ '%03d' % v.id }} · {{ v.cliente }} · {{ v.servicio }} · {{ v.operario or 'Directo' }}</p>
+<form method="post" action="/admin/quitar">{{ tk(v.id) }}<button class="text-red-700 font-bold">Quitar proyecto</button></form></div>
+<p class="text-sm">Precio {{ s(v.precio) }} · Operario {{ v.po }}%: {{ s(v.pago) }} · Comisión {{ v.pc }}%: {{ s(v.com) }} · Margen {{ s(v.margen) }} · Cobrado {{ s(v.cobrado) }}</p>
+{% for p in v.pagos %}<div class="flex gap-3 text-sm"><span>{{ p.concepto }}: {{ s(p.monto) }}</span><form method="post" action="/admin/pagado">{{ tk(p.id) }}<button class="font-bold {{ 'text-emerald-700' if p.pagado else 'text-amber-700' }}">{{ 'Pagado' if p.pagado else 'Pendiente' }}</button></form><form method="post" action="/admin/quitarpago">{{ tk(p.id) }}<button class="text-red-700">Quitar</button></form></div>{% endfor %}
+<form method="post" action="/admin/pago" class="flex flex-wrap gap-2">{{ tk(v.id) }}<input name="concepto" required placeholder="Concepto del pago" class="campo"><input name="monto" type="number" min="1" step="0.01" required placeholder="Monto S/" class="campo"><button class="btn">Agregar pago</button></form>
+{{ avances(v, true) }}</section>{% else %}<p class="caja">No hay proyectos.</p>{% endfor %}
+{% elif vista=='dudas' %}
+{% for d in dudas if not (d.rol=='especialista' and not d.aprobado) %}{{ chat(d, 'dudas') }}{% else %}<p class="caja">No hay dudas por ahora.</p>{% endfor %}
+{% else %}
+{% for x in usuarios if x.rol=='especialista' %}{% set suyos = dudas|selectattr('usuario_id','equalto',x.id)|list %}
+<div class="caja flex flex-wrap justify-between gap-2 items-center"><p><b>{{ x.nombre }}</b> · {{ x.correo }} · {{ 'Aprobado' if x.aprobado else 'Pendiente' }}</p>
+{% if x.aprobado or suyos %}<form method="post" action="/admin/permiso">{{ tk(x.id) }}<button class="btn">{{ 'Quitar permiso' if x.aprobado else 'Aprobar' }}</button></form>{% else %}<span class="text-sm text-slate-500">Falta que envíe su consulta</span>{% endif %}</div>
+{% for d in suyos %}{{ chat(d, 'permisos') }}{% endfor %}
+{% else %}<p class="caja">No hay especialistas registrados.</p>{% endfor %}
+{% endif %}
+{% else %}
+<h1 class="text-xl font-extrabold text-[#0F2547]">Hola, {{ u.nombre }}</h1>
+{% if u.rol=='especialista' and not u.aprobado %}<p class="caja bg-amber-50">Tu postulación está pendiente. <a href="/contacto" class="underline font-bold">Envía una consulta</a> y conversa aquí con el administrador.</p>{% endif %}
+{% for v in ventas %}<section class="caja space-y-3"><h2 class="font-extrabold">PRJ-{{ '%03d' % v.id }} · {{ v.servicio }}</h2>
+{% if u.rol=='estudiante' %}<h3 class="font-bold">Estado de pagos</h3>{% for p in v.pagos %}<p class="text-sm">{{ p.concepto }}: {{ s(p.monto) }} · <b>{{ 'Pagado' if p.pagado else 'Pendiente' }}</b></p>{% else %}<p class="text-sm text-slate-500">Aún no hay pagos registrados.</p>{% endfor %}
+{% else %}<p>Cliente: {{ v.cliente }} · Tu pago: {{ s(v.pago) }}</p>{% endif %}
+{{ avances(v, u.rol=='especialista') }}</section>
+{% else %}<p class="caja">Todavía no tienes proyectos. Se agregan según lo acordado en tus consultas.</p>{% endfor %}
+<h2 class="font-extrabold">Mis consultas</h2>
+{% for d in dudas %}{{ chat(d) }}{% else %}<p class="caja">No has enviado consultas.</p>{% endfor %}
+{% endif %}</main></body></html>

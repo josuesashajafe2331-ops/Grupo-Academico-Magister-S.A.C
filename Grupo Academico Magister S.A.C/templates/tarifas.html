@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifario | Grupo Académico Magister S.A.C.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        magister: {
+                            blue: '#0F2547',
+                            dark: '#0A1931',
+                            light: '#1B3A6B',
+                            gold: '#D4A017',
+                            goldHover: '#B88A12',
+                            goldLight: '#FBF5E6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para transiciones suaves del acordeón y tabs */
+        .accordion-content {
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .hero-pattern {
+            background-color: #0F2547;
+            background-image: radial-gradient(rgba(212, 160, 23, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Carrusel del inicio */
+        .hero-foto { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1s; }
+        .hero-foto.activa { opacity:1; }
+        .hero-frase { grid-area:1/1; opacity:0; visibility:hidden; transition:opacity .7s, visibility .7s; }
+        .hero-frase.activa { opacity:1; visibility:visible; }
+        .hero-punto { padding:10px 6px; }
+        .hero-punto::before { content:""; display:block; width:12px; height:12px; border-radius:99px; border:2px solid #D4A017; }
+        .hero-punto.activa::before { background:#D4A017; }
+        @media (prefers-reduced-motion: reduce) { .hero-foto, .hero-frase { transition:none; } }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+{% include "_cabecera.html" %}
+<main class="pt-20">
+<!-- 4. Sección Servicios y Tarifario Referencial -->
+    <section id="tarifas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-magister-gold font-bold text-sm uppercase tracking-wider">Transparencia en Precios (S/)</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-magister-blue mt-2 mb-4">Servicios y Tarifario Referencial</h2>
+                <p class="text-slate-600">
+                    Selecciona tu nivel académico para visualizar la inversión estimada y los tiempos hábiles de entrega.
+                </p>
+            </div>
+
+            <!-- Pestañas / Filtros -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                    <button id="tab-all" onclick="switchTab('all')" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-magister-blue text-white shadow-sm">
+                        Comparativa Completa
+                    </button>
+                    <button id="tab-pregrado" onclick="switchTab('pregrado')" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-magister-blue">
+                        Pregrado
+                    </button>
+                    <button id="tab-posgrado" onclick="switchTab('posgrado')" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-magister-blue">
+                        Posgrado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabla Responsiva -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-magister-blue text-white text-sm uppercase tracking-wider">
+                                <th class="py-4 px-6 font-semibold">Servicio Académico</th>
+                                <th class="col-pregrado py-4 px-6 font-semibold text-center bg-magister-light/60">Pregrado (S/)</th>
+                                <th class="col-posgrado py-4 px-6 font-semibold text-center bg-magister-dark/60 text-magister-gold">Posgrado (S/)</th>
+                                <th class="py-4 px-6 font-semibold text-center">Tiempo Estimado</th>
+                                <th class="py-4 px-6 font-semibold text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <!-- Fila 1 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-5 px-6">
+                                    <div class="font-bold text-magister-blue text-base">Proyecto / Plan de Tesis</div>
+                                    <div class="text-slate-500 text-xs mt-0.5">Hasta matriz de consistencia e instrumentos</div>
+                                </td>
+                                <td class="col-pregrado py-5 px-6 text-center font-bold text-slate-800 whitespace-nowrap">S/ 1,200 - S/ 1,600</td>
+                                <td class="col-posgrado py-5 px-6 text-center font-bold text-magister-blue whitespace-nowrap bg-magister-goldLight/40">S/ 1,800 - S/ 2,500</td>
+                                <td class="py-5 px-6 text-center text-slate-600 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold"><i class="fa-regular fa-clock text-magister-gold"></i> 10 a 15 días hábiles</span></td>
+                                <td class="py-5 px-6 text-center">
+                                    <a href="https://wa.me/51999999999?text=Hola%2C%20deseo%20cotizar%20el%20servicio%20de%20Proyecto%20%2F%20Plan%20de%20Tesis." target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-lg transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i> Cotizar
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Fila 2 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-5 px-6">
+                                    <div class="font-bold text-magister-blue text-base">Tesis Completa / Informe Final</div>
+                                    <div class="text-slate-500 text-xs mt-0.5">Acompañamiento integral desde cero hasta discusión</div>
+                                </td>
+                                <td class="col-pregrado py-5 px-6 text-center font-bold text-slate-800 whitespace-nowrap">S/ 2,800 - S/ 3,800</td>
+                                <td class="col-posgrado py-5 px-6 text-center font-bold text-magister-blue whitespace-nowrap bg-magister-goldLight/40">S/ 4,500 - S/ 6,500</td>
+                                <td class="py-5 px-6 text-center text-slate-600 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold"><i class="fa-regular fa-clock text-magister-gold"></i> 30 a 45 días hábiles</span></td>
+                                <td class="py-5 px-6 text-center">
+                                    <a href="https://wa.me/51999999999?text=Hola%2C%20deseo%20cotizar%20el%20acompa%C3%B1amiento%20de%20Tesis%20Completa%20%2F%20Informe%20Final." target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-lg transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i> Cotizar
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Fila 3 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-5 px-6">
+                                    <div class="font-bold text-magister-blue text-base">Solo Desarrollo de Tesis</div>
+                                    <div class="text-slate-500 text-xs mt-0.5">Para quienes ya cuentan con plan aprobado</div>
+                                </td>
+                                <td class="col-pregrado py-5 px-6 text-center font-bold text-slate-800 whitespace-nowrap">S/ 2,000 - S/ 2,600</td>
+                                <td class="col-posgrado py-5 px-6 text-center font-bold text-magister-blue whitespace-nowrap bg-magister-goldLight/40">S/ 3,200 - S/ 4,500</td>
+                                <td class="py-5 px-6 text-center text-slate-600 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold"><i class="fa-regular fa-clock text-magister-gold"></i> 20 a 30 días hábiles</span></td>
+                                <td class="py-5 px-6 text-center">
+                                    <a href="https://wa.me/51999999999?text=Hola%2C%20ya%20tengo%20plan%20aprobado%20y%20deseo%20cotizar%20el%20Desarrollo%20de%20Tesis." target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-lg transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i> Cotizar
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Fila 4 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-5 px-6">
+                                    <div class="font-bold text-magister-blue text-base">Análisis Estadístico</div>
+                                    <div class="text-slate-500 text-xs mt-0.5">Base de datos, SPSS, R, Excel e interpretación</div>
+                                </td>
+                                <td class="col-pregrado py-5 px-6 text-center font-bold text-slate-800 whitespace-nowrap">S/ 450 - S/ 700</td>
+                                <td class="col-posgrado py-5 px-6 text-center font-bold text-magister-blue whitespace-nowrap bg-magister-goldLight/40">S/ 750 - S/ 1,200</td>
+                                <td class="py-5 px-6 text-center text-slate-600 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold"><i class="fa-regular fa-clock text-magister-gold"></i> 4 a 7 días hábiles</span></td>
+                                <td class="py-5 px-6 text-center">
+                                    <a href="https://wa.me/51999999999?text=Hola%2C%20deseo%20cotizar%20el%20servicio%20de%20An%C3%A1lisis%20Estad%C3%ADstico." target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-lg transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i> Cotizar
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Fila 5 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-5 px-6">
+                                    <div class="font-bold text-magister-blue text-base">Levantamiento de Observaciones</div>
+                                    <div class="text-slate-500 text-xs mt-0.5">Correcciones de Jurado o Asesor universitario</div>
+                                </td>
+                                <td class="col-pregrado py-5 px-6 text-center font-bold text-slate-800 whitespace-nowrap">S/ 500 - S/ 900</td>
+                                <td class="col-posgrado py-5 px-6 text-center font-bold text-magister-blue whitespace-nowrap bg-magister-goldLight/40">S/ 900 - S/ 1,500</td>
+                                <td class="py-5 px-6 text-center text-slate-600 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold"><i class="fa-regular fa-clock text-magister-gold"></i> 5 a 10 días hábiles</span></td>
+                                <td class="py-5 px-6 text-center">
+                                    <a href="https://wa.me/51999999999?text=Hola%2C%20deseo%20cotizar%20el%20Levantamiento%20de%20Observaciones." target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-lg transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i> Cotizar
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Fila 6 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-5 px-6">
+                                    <div class="font-bold text-magister-blue text-base">Reducción de Similitud</div>
+                                    <div class="text-slate-500 text-xs mt-0.5">Turnitin y parafraseo técnico académico</div>
+                                </td>
+                                <td class="col-pregrado py-5 px-6 text-center font-bold text-slate-800 whitespace-nowrap">S/ 350 - S/ 600</td>
+                                <td class="col-posgrado py-5 px-6 text-center font-bold text-magister-blue whitespace-nowrap bg-magister-goldLight/40">S/ 600 - S/ 1,000</td>
+                                <td class="py-5 px-6 text-center text-slate-600 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold"><i class="fa-regular fa-clock text-magister-gold"></i> 3 a 5 días hábiles</span></td>
+                                <td class="py-5 px-6 text-center">
+                                    <a href="https://wa.me/51999999999?text=Hola%2C%20deseo%20cotizar%20la%20Reducci%C3%B3n%20de%20Similitud%20(Turnitin)." target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-lg transition-colors">
+                                        <i class="fa-brands fa-whatsapp"></i> Cotizar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Nota al pie obligatoria -->
+                <div class="bg-magister-goldLight border-t border-magister-gold/30 px-6 py-4 flex items-start sm:items-center gap-3 text-xs sm:text-sm text-magister-blue">
+                    <i class="fa-solid fa-circle-info text-magister-gold text-lg shrink-0 mt-0.5 sm:mt-0"></i>
+                    <p><strong>Nota:</strong> Recargo por urgencia: +25% si se requiere en menos de la mitad del tiempo normal. Pagos flexibles: <strong>40% inicio, 30% avance intermedio y 30% entrega final.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+</main>
+{% include "_pie.html" %}
+<script>
+        // Filtros interactivos de la tabla de tarifas
+        function switchTab(mode) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const pregradoCols = document.querySelectorAll('.col-pregrado');
+            const posgradoCols = document.querySelectorAll('.col-posgrado');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-magister-blue', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeBtn = document.getElementById(`tab-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-magister-blue', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600');
+            }
+
+            if (mode === 'all') {
+                pregradoCols.forEach(el => el.style.display = '');
+                posgradoCols.forEach(el => el.style.display = '');
+            } else if (mode === 'pregrado') {
+                pregradoCols.forEach(el => el.style.display = '');
+                posgradoCols.forEach(el => el.style.display = 'none');
+            } else if (mode === 'posgrado') {
+                pregradoCols.forEach(el => el.style.display = 'none');
+                posgradoCols.forEach(el => el.style.display = '');
+            }
+        }
+
+        // Abre la pestaña indicada en el enlace (#pregrado o #posgrado)
+        function pestanaDelEnlace() {
+            const m = location.hash.slice(1);
+            if (m === 'pregrado' || m === 'posgrado') switchTab(m);
+        }
+        addEventListener('hashchange', pestanaDelEnlace);
+        pestanaDelEnlace();
+</script>
+</body>
+</html>
