@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    {% set titulo = "Contacto | Grupo Académico Magister S.A.C." %}
+    {% include "partes/head.html" %}
+</head>
+
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+{% include "partes/cabecera.html" %}
+<main class="pt-28 pb-16 bg-slate-50">
+<div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-8 items-start">
+{% if puede %}<form method="post" action="/contacto" class="lg:col-span-3 bg-white border-2 border-magister-gold rounded-3xl shadow-lg p-6 sm:p-8 space-y-5">
+<h1 class="text-3xl font-extrabold text-magister-blue">Envíanos un mensaje</h1>
+{% if ok %}<p role="status" class="p-4 rounded-xl bg-emerald-50 text-emerald-800">Mensaje enviado. Te responderemos pronto.</p>{% endif %}
+{% if error %}<p role="alert" class="p-4 rounded-xl bg-red-50 text-red-800">{{ error }}</p>{% endif %}
+<input type="hidden" name="token" value="{{ token }}"><input name="website" class="hidden" tabindex="-1" autocomplete="off">
+<div class="grid sm:grid-cols-2 gap-5"><label class="block text-sm text-magister-blue font-medium">Nombre completo *<input name="nombre" type="text" required maxlength="120"  class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none"></label><label class="block text-sm text-magister-blue font-medium">Apellido *<input name="apellido" type="text" required maxlength="120"  class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none"></label><label class="block text-sm text-magister-blue font-medium">Teléfono / Celular *<input name="telefono" type="tel" required maxlength="120"  class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none"></label></div>
+<label class="block text-sm text-magister-blue font-medium">Carrera que estudias *<select name="carrera" required class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white"><option value="">Selecciona tu carrera</option>{% for c in carreras.values() %}<option{% if (request.form.get("carrera") or (carrera and carrera.nombre)) == c.nombre %} selected{% endif %}>{{ c.nombre }}</option>{% endfor %}<option>Otra carrera</option></select></label>
+<label class="block text-sm text-magister-blue font-medium">Asunto *<select name="asunto" required class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white"><option value="">Seleccione un asunto</option><option{% if tema and tema.asunto == "Tesis de pregrado" %} selected{% endif %}>Tesis de pregrado</option><option{% if tema and tema.asunto == "Tesis de maestría" %} selected{% endif %}>Tesis de maestría</option><option{% if tema and tema.asunto == "Tesis doctoral" %} selected{% endif %}>Tesis doctoral</option><option{% if tema and tema.asunto == "Segunda especialidad" %} selected{% endif %}>Segunda especialidad</option><option{% if tema and tema.asunto == "Análisis estadístico" %} selected{% endif %}>Análisis estadístico</option><option{% if tema and tema.asunto == "Postulación como especialista" %} selected{% endif %}>Postulación como especialista</option><option{% if tema and tema.asunto == "Otra consulta" %} selected{% endif %}>Otra consulta</option></select></label>
+<label class="block text-sm text-magister-blue font-medium">Mensaje *<textarea name="mensaje" rows="6" required maxlength="3000" class="mt-2 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white">{{ request.form.get("mensaje") or mensaje }}</textarea></label>
+<label class="flex gap-2 text-sm"><input type="checkbox" name="acepto" required> Acepto la política de privacidad y el tratamiento de mis datos personales *</label>
+<details class="text-sm text-slate-600"><summary class="cursor-pointer text-magister-light underline">Leer la política de privacidad</summary><p class="mt-2">Grupo Académico Magister S.A.C. usa estos datos solo para responder tu consulta y no los vende a terceros. Puedes pedir su corrección o eliminación por nuestros canales de contacto.</p></details>
+<button class="w-full bg-magister-blue hover:bg-magister-light text-white font-bold py-3.5 rounded-xl"><i class="fa-solid fa-paper-plane text-magister-gold mr-2"></i>Enviar mensaje</button>
+</form>{% else %}<div class="lg:col-span-3 bg-white border-2 border-magister-gold rounded-3xl p-8 space-y-4"><h1 class="text-3xl font-extrabold text-magister-blue">Envíanos un mensaje</h1>{% if g.user %}<p>El administrador responde las dudas desde su panel.</p><a href="/panel?v=dudas" class="inline-block underline font-bold">Ir a Dudas</a>{% else %}{% if mensaje %}<p class="p-4 rounded-xl bg-magister-goldLight">{{ mensaje }}</p><a href="https://wa.me/51999999999?text={{ mensaje|urlencode }}" target="_blank" rel="noopener" class="inline-block bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl">Enviar por WhatsApp</a>{% endif %}<p>Para enviar una consulta desde la web necesitas iniciar sesión.</p><a href="/login" class="inline-block bg-magister-blue text-white font-bold px-6 py-3 rounded-xl">Iniciar sesión</a> <a href="/registro" class="ml-3 underline font-bold">Crear cuenta</a>{% endif %}</div>{% endif %}
+<aside class="lg:col-span-2 bg-magister-blue text-white rounded-3xl p-6 space-y-4 border-b-4 border-magister-gold">
+<h2 class="text-xl font-bold">Visítanos</h2><a href="https://www.google.com/maps/search/?api=1&query=Jr.%20Carabaya%201128%2C%20Cercado%20de%20Lima" target="_blank" rel="noopener" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/15 hover:border-magister-gold transition"><i class="fa-solid fa-location-dot text-2xl text-magister-gold group-hover:scale-110 transition-transform"></i><span>Jr. Carabaya N° 1128 – Of. 215, Cercado de Lima, Perú</span></a>
+<a href="mailto:estudioacademiamagister@gmail.com" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/15 hover:border-magister-gold transition"><i class="fa-solid fa-envelope text-2xl text-magister-gold group-hover:scale-110 transition-transform"></i><span class="break-all">estudioacademiamagister@gmail.com</span></a>
+</aside></div></main>
+<section class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-magister-gold font-bold text-sm uppercase tracking-wider">Resolvemos tus dudas</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-magister-blue mt-2">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Pregunta 1 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-magister-blue hover:text-magister-gold transition-colors">
+                        <span>¿Cómo sé que es seguro?</span>
+                        <i class="accordion-icon fa-solid fa-chevron-down text-magister-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                            Es totalmente válido que tomes precauciones. Somos una empresa formal constituida en Perú con oficina física en el Cercado de Lima (Jr. Carabaya N° 1128 – Of. 215). Antes de que realices cualquier abono, firmamos un Contrato de Prestación de Servicios y Confidencialidad donde se detallan las fechas de entrega, el porcentaje de Turnitin garantizado y nuestros compromisos.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-magister-blue hover:text-magister-gold transition-colors">
+                        <span>¿Por qué elegir un servicio formal frente a opciones muy baratas?</span>
+                        <i class="accordion-icon fa-solid fa-chevron-down text-magister-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                            En el mercado existen opciones muy económicas que suelen usar inteligencia artificial sin filtro o reciclar trabajos que luego son rechazados en el Turnitin o por el jurado, haciéndote perder tiempo y dinero. En Grupo Académico Magister S.A.C. te asignamos un especialista de tu carrera, entregamos reporte Turnitin oficial y cubrimos las correcciones de tu asesor hasta su aprobación.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-magister-blue hover:text-magister-gold transition-colors">
+                        <span>¿Cómo son los pagos?</span>
+                        <i class="accordion-icon fa-solid fa-chevron-down text-magister-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                            Manejamos un cronograma flexible y transparente por avances: <strong>40%</strong> a la firma del contrato para iniciar el servicio, <strong>30%</strong> contra la entrega del avance intermedio (Marco Teórico / Metodología) y el <strong>30%</strong> restante previo al envío de la versión final completa y el reporte de similitud Turnitin. Si necesitas mayor comodidad, podemos evaluar un esquema en cuotas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% include "partes/pie.html" %}
+</body></html>
