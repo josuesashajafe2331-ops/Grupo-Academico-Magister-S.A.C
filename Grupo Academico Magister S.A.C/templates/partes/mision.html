@@ -1,0 +1,16 @@
+<section id="mision" class="py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-magister-blue mb-12 text-center">Nuestra Misión y Visión</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {% for titulo, texto in [
+        ('Misión', 'Acompañar y evaluar tu tesis de principio a fin: revisamos el planteamiento, el marco teórico, la metodología y el análisis de datos, y te orientamos con nuestra guía de capítulos y artículos sobre investigación, para que sustentes un trabajo propio, coherente y bien fundamentado.'),
+        ('Visión', 'Ser una plataforma de referencia en el Perú para la evaluación de tesis, reconocida por sus observaciones útiles, su puntualidad y su compromiso con la honestidad académica.')] %}
+      <div class="bg-white rounded-2xl p-8 border-t-4 border-magister-gold shadow-sm">
+        <h3 class="text-2xl font-bold text-magister-blue mb-4">{{ titulo }}</h3>
+        <p class="text-slate-600 leading-relaxed">{{ texto }}</p>
+        {% if titulo == 'Misión' %}<p class="mt-4 flex flex-wrap gap-5 font-bold text-magister-blue"><a class="underline" href="/asesoria">Ver artículos</a><a class="underline" href="/indice">Ver guía de tesis</a></p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
