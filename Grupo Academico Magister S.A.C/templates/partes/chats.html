@@ -1,0 +1,25 @@
+{% macro oculto(c, r='') %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="id" value="{{ c.id }}"><input type="hidden" name="r" value="{{ r }}">{% endmacro %}
+{% macro accion(c, a, etiqueta, clase='btn', preguntar='') %}<form method="post" action="/chat/{{ a }}" data-chat {% if preguntar %}data-preguntar="{{ preguntar }}"{% endif %}>{{ oculto(c) }}<button class="{{ clase }}">{{ etiqueta }}</button></form>{% endmacro %}
+{% macro burbuja(c, autor, texto, editado, r, mio, admin) %}{% set k = c.id ~ '-' ~ (r or 0) %}{% set menu = mio and texto and c.estado!='finalizado' %}<div class="rounded-xl p-3 {{ 'bg-emerald-50' if admin else 'bg-slate-100' }}" {% if menu %}data-menu="{{ k }}" tabindex="0" aria-haspopup="menu"{% endif %}>
+<p class="whitespace-pre-line"><b>{{ autor }}:</b> {% if texto %}<span data-texto>{{ texto }}</span>{% else %}<i class="text-slate-500">Mensaje borrado</i>{% endif %}{% if editado %} <span class="text-xs text-slate-500">(editado)</span>{% endif %}</p>
+{% if menu %}<details id="e{{ k }}" class="editor"><summary hidden>Editar</summary><form method="post" action="/chat/editar" data-chat class="flex flex-wrap gap-2 mt-2">{{ oculto(c, r) }}<input name="texto" data-k="e{{ k }}" value="{{ texto }}" required maxlength="3000" aria-label="Editar mensaje" class="campo flex-1 min-w-0"><button class="btn">Guardar</button><button type="button" data-cerrar class="font-bold underline p-2">Cancelar</button></form></details>
+<form id="b{{ k }}" hidden method="post" action="/chat/borrar" data-chat data-preguntar="¿Borrar este mensaje?">{{ oculto(c, r) }}<button>Borrar</button></form>{% endif %}</div>{% endmacro %}
+{% set es_admin = u.rol=='admin' %}
+{% for c in chats %}<details id="c{{ c.id }}" class="caja">
+<summary class="cursor-pointer flex flex-wrap justify-between gap-2 items-center"><span class="font-bold">{{ c.asunto }}{% if es_admin %} · {{ c.nombre }} {{ c.apellido }}{% endif %}</span>
+<span class="chip {{ 'neutro' if c.estado=='finalizado' else 'espera' if c.estado=='pendiente' else 'ok' }}">{{ 'Finalizado' if c.estado=='finalizado' else 'Cierre solicitado' if c.estado=='pendiente' else 'Abierto' }}</span></summary>
+<div class="space-y-3 mt-3">
+{% if es_admin %}<p class="text-sm text-slate-500">{{ c.correo }}{% if c.telefono %} · {{ c.telefono }}{% endif %}{% if c.carrera %} · Carrera: {{ c.carrera }}{% endif %}</p>{% endif %}
+{{ burbuja(c, c.nombre, c.mensaje, c.editado, '', not es_admin, false) }}
+{% for r in c.chat %}{{ burbuja(c, 'Administración' if r.de_admin else c.nombre, r.texto, r.editado, r.id, r.de_admin == es_admin, r.de_admin) }}{% endfor %}
+{% if not c.usuario_id %}<p class="text-sm text-slate-500">Mensaje sin cuenta: responde por correo.</p>{% elif c.estado!='finalizado' %}
+<p class="text-xs text-slate-500">Para editar o borrar tu mensaje: clic derecho sobre él o, en el celular, mantenlo presionado.</p>
+<form method="post" action="/chat/responder" data-chat data-yo="{{ 'Administración' if es_admin else c.nombre }}" class="flex gap-2">{{ oculto(c) }}<input name="texto" data-k="r{{ c.id }}" required maxlength="3000" autocomplete="off" aria-label="Respuesta" placeholder="Escribe tu mensaje" class="campo flex-1 min-w-0"><button class="btn">Enviar</button></form>{% endif %}
+<div class="flex flex-wrap gap-2 items-center border-t pt-3">
+{% set aviso_fin = '¿Finalizar este chat? Se borrará toda la conversación y no se podrá recuperar.' %}
+{% if c.estado=='finalizado' %}{% if es_admin %}{{ accion(c, 'reabrir', 'Reabrir chat') }}{{ accion(c, 'eliminar', 'Eliminar chat', 'btn', '¿Eliminar este chat? Se borrará toda la conversación.') }}{% endif %}
+{% elif es_admin %}{% if c.estado=='pendiente' %}<b>El usuario pide finalizar.</b>{{ accion(c, 'finalizar', 'Aceptar y finalizar', 'btn', aviso_fin) }}{{ accion(c, 'rechazar_cierre', 'Mantener abierto') }}{% else %}{{ accion(c, 'finalizar', 'Finalizar chat', 'btn', aviso_fin) }}{% endif %}
+{% elif c.estado=='pendiente' %}<span class="text-sm">Esperando que la administración confirme el cierre.</span>
+{% else %}{{ accion(c, 'finalizar', 'Solicitar finalizar', 'btn', '¿Pedir a la administración que finalice este chat?') }}{% endif %}
+<button type="button" data-cerrar class="ml-auto font-bold underline p-2">Cerrar chat</button></div></div></details>
+{% else %}<p class="caja">No hay chats por ahora.</p>{% endfor %}

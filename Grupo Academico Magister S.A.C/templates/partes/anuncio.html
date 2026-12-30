@@ -1,0 +1,36 @@
+<style>
+#promo{color:#0F2547;margin:auto}
+#promo{border:0;padding:0;border-radius:16px;width:min(780px,92vw);max-height:92vh;overflow:auto;color:#0F2547}
+#promo::backdrop{background:rgba(5,12,28,.7)}
+.pg{display:grid;grid-template-columns:2fr 3fr}
+.pg img{width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+.pt{padding:36px 28px;text-align:center}
+.pt h3{font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 12px;line-height:1.15}
+.desc{font-size:2.6rem;font-weight:800;color:#8a6600;margin:14px 0 0}
+.wa{display:block;margin:18px 0 10px;padding:15px;border-radius:40px;background:#0F2547;color:#fff;text-decoration:none;font-weight:700}
+#cerrar{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0004;font-size:22px;cursor:pointer}
+@media(max-width:600px){.pg{grid-template-columns:1fr}.pg img{height:230px}.pt{padding:22px 18px}}
+</style>
+<dialog id="promo" aria-labelledby="pt">
+<button id="cerrar" aria-label="Cerrar anuncio">&times;</button>
+<div class="pg">
+<img src="{{ url_for('static', filename='anuncio.jpg') }}" alt="Graduada con toga y diploma">
+<div class="pt">
+<p><b>Promoción especial de fin de año</b></p>
+<h3 id="pt">Empieza tu 2027 más cerca de tu titulación</h3>
+<p>Evaluamos tu tesis y te decimos qué mejorar.</p>
+<p class="desc">15% de descuento</p>
+<p>Por tiempo limitado</p>
+<a class="wa" href="/contacto">Quiero evaluar mi tesis</a>
+<small>Aplican términos y condiciones.</small>
+</div></div>
+</dialog>
+<script>
+(function(){
+  var p=document.getElementById("promo");
+  document.getElementById("cerrar").onclick=function(){p.close()};
+  var visto=0;
+  try{visto=+localStorage.getItem("promoVisto")||0}catch(e){}
+  if(Date.now()-visto>=3600000){p.showModal();try{localStorage.setItem("promoVisto",Date.now())}catch(e){}}
+})();
+</script>
