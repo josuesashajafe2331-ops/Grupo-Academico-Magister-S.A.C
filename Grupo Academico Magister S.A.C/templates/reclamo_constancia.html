@@ -1,0 +1,9 @@
+{% extends "base_legal.html" %}
+{% block titulo %}Hoja de reclamación N° {{ numero }}{% endblock %}
+{% block cuerpo %}
+{% if nuevo %}<p role="status" class="p-4 rounded-xl bg-emerald-50 text-emerald-800">Tu hoja fue registrada y enviada a la administración. Guárdala ahora como PDF o imprímela.</p>{% endif %}
+<p class="text-sm">{{ fecha }} · {{ empresa.razon }}{% if empresa.ruc %} · RUC {{ empresa.ruc }}{% endif %}<br>{{ empresa.direccion }}</p>
+<dl class="space-y-2">{% for c, etiqueta, t, o in campos if d[c] %}<div><dt class="text-sm font-bold text-magister-blue">{{ etiqueta }}</dt><dd class="whitespace-pre-line break-words">{{ d[c] }}</dd></div>{% endfor %}</dl>
+<p class="text-xs">Plazo de respuesta: máximo 15 días hábiles.</p>
+<button type="button" onclick="window.print()" class="bg-magister-blue text-white font-bold px-6 py-3 rounded-xl">Imprimir o guardar en PDF</button>
+{% endblock %}

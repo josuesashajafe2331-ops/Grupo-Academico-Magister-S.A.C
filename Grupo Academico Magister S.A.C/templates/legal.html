@@ -1,0 +1,4 @@
+{% extends "base_legal.html" %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+{% block cuerpo %}{% for t, p in secciones %}<section><h2 class="font-bold text-magister-blue">{{ t }}</h2><p class="mt-1">{{ p }}</p></section>{% endfor %}
+<p class="text-sm text-slate-500">Última actualización: 30/12/2026.</p>{% endblock %}
