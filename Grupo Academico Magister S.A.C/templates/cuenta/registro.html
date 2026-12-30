@@ -1,0 +1,13 @@
+{% extends "cuenta/base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block cuerpo %}
+<div class="rounded-xl bg-[#FBF5E6] p-4 text-sm text-slate-700 space-y-2">
+<p class="font-bold text-[#0F2547]">Crea tu cuenta para consultarnos. La necesitas para:</p>
+<ul class="space-y-1"><li class="flex gap-2"><span aria-hidden="true" class="text-[#B88A12] font-bold">✓</span><span>Enviarnos tus consultas y conversar con administración.</span></li><li class="flex gap-2"><span aria-hidden="true" class="text-[#B88A12] font-bold">✓</span><span>Ver el estado de cada conversación.</span></li><li class="flex gap-2"><span aria-hidden="true" class="text-[#B88A12] font-bold">✓</span><span>Proteger tu información: cada usuario ve solo lo suyo.</span></li></ul></div>
+<form method="post" class="space-y-4"><input type="hidden" name="token" value="{{ session.token }}">
+<label class="block text-sm font-bold">Nombre completo<input name="nombre" required maxlength="120" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<label class="block text-sm font-bold">Correo<input name="correo" type="email" required maxlength="120" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<label class="block text-sm font-bold">Contraseña (mínimo 8)<input name="clave" type="password" minlength="8" required class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300"></label>
+<button class="w-full py-3 rounded-xl bg-[#0F2547] text-white font-bold">Registrarme</button></form>
+<p class="text-sm text-center">¿Ya tienes cuenta? <a href="/login" class="font-bold underline">Inicia sesión</a></p>
+{% endblock %}
