@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="es"><head>{% set titulo = "Entregables de tesis | Grupo Académico Magister S.A.C." %}{% include "partes/head.html" %}</head>
+<body class="panel font-sans bg-slate-100 text-slate-800">
+{% include "partes/cabecera.html" %}
+{% macro tk() %}<input type="hidden" name="token" value="{{ token }}">{% endmacro %}
+<main class="max-w-5xl mx-auto px-4 pt-28 pb-12 space-y-4">
+<a href="/panel" class="font-bold underline">Volver a mi panel</a>
+<h1 class="text-2xl font-extrabold text-[#0F2547]">Entregables de tesis</h1>
+{% if profe %}
+<form method="post" action="/entregables/solicitar" class="caja grid gap-3 sm:grid-cols-2">{{ tk() }}
+<h2 class="font-bold sm:col-span-2">Solicitar un entregable</h2>
+<label>Estudiante<select name="estudiante" required class="campo w-full"><option value="">Elige un estudiante</option>{% for s in estudiantes %}<option value="{{ s.id }}">{{ s.nombre }} ({{ s.correo }})</option>{% endfor %}</select></label>
+<label>Parte de la tesis<select name="seccion" class="campo w-full">{% for s in secciones %}<option>{{ s }}</option>{% endfor %}</select></label>
+<label class="sm:col-span-2">Fecha y hora límite (hora de Perú)<input type="datetime-local" name="plazo" min="{{ ahora }}" required class="campo w-full"></label>
+<label class="sm:col-span-2">Indicaciones<textarea name="indicaciones" rows="3" maxlength="3000" class="campo w-full" placeholder="Formato de tu universidad, norma de citas, extensión…"></textarea></label>
+<button class="btn sm:col-span-2 justify-self-start">Solicitar entregable</button></form>
+{% endif %}
+{% for x in grupos %}
+<h2 class="seccion">{{ x.nombre }}{% if not profe %} (especialista){% endif %}</h2>
+<div class="caja">
+{% if x.final is not none %}<p class="text-lg font-extrabold">Nota final: {{ '%.2f' % x.final }} <span class="chip {{ 'ok' if x.final >= aprueba else 'espera' }}">{{ 'Aprobado' if x.final >= aprueba else 'Desaprobado' }}</span></p>
+{% else %}<p>Promedio parcial: <b>{{ '%.2f' % x.promedio if x.promedio is not none else 'sin notas' }}</b>. Se aprueba con {{ '%g' % aprueba }}.</p>
+{% if profe and x.completo %}<form method="post" action="/entregables/final" class="mt-2">{{ tk() }}<input type="hidden" name="estudiante" value="{{ x.estudiante }}"><button class="btn">Publicar nota final</button></form>{% endif %}{% endif %}
+</div>
+{% for e in x['items'] %}
+<article class="caja space-y-3">
+<div class="flex flex-wrap justify-between gap-2"><h3 class="font-bold">{{ e.seccion }}</h3>
+<span class="chip {{ 'ok' if e.nota is not none or e.entregado else 'neutro' if e.vencido else 'espera' }}">{{ 'Calificado' if e.nota is not none else 'Entregado' if e.entregado else 'Plazo vencido' if e.vencido else 'Pendiente' }}</span></div>
+<p>Entregar hasta el <b>{{ e.limite }}</b></p>
+{% if e.indicaciones %}<p class="whitespace-pre-line">{{ e.indicaciones }}</p>{% endif %}
+{% if e.nombre_archivo %}<p><a class="font-bold underline" href="/entregables/{{ e.id }}/archivo">Descargar {{ e.nombre_archivo }}</a></p>{% endif %}
+{% for l in (e.enlaces or '').split() %}<p class="break-all"><a class="underline" href="{{ l }}" target="_blank" rel="noopener noreferrer">{{ l }}</a></p>{% endfor %}
+{% if e.nota_estudiante %}<p class="whitespace-pre-line rounded-xl bg-slate-100 p-3"><b>Comentario del estudiante:</b> {{ e.nota_estudiante }}</p>{% endif %}
+{% if e.nota is not none %}<p><b>Nota: {{ '%g' % e.nota }}</b>{% if e.comentario %}. {{ e.comentario }}{% endif %}</p>{% endif %}
+{% if not profe and e.nota is none and not e.vencido %}
+<form method="post" action="/entregables/{{ e.id }}/entregar" enctype="multipart/form-data" class="space-y-3">{{ tk() }}
+<label class="block">Archivo (PDF o Word, máximo 5 MB)<input type="file" name="archivo" accept=".pdf,.docx" class="campo w-full"></label>
+<label class="block">Enlaces (opcional)<textarea name="enlaces" rows="2" maxlength="3000" class="campo w-full" placeholder="https://… uno por línea">{{ e.enlaces or '' }}</textarea></label>
+<label class="block">Comentario (opcional)<textarea name="nota_estudiante" rows="2" maxlength="3000" class="campo w-full">{{ e.nota_estudiante or '' }}</textarea></label>
+<button class="btn">{{ 'Actualizar entrega' if e.entregado else 'Entregar' }}</button></form>
+{% endif %}
+{% if profe %}
+{% if e.entregado or e.vencido %}<form method="post" action="/entregables/{{ e.id }}/calificar" class="flex flex-wrap gap-2">{{ tk() }}
+<input type="number" name="nota" min="0" max="20" step="0.5" required value="{{ e.nota if e.nota is not none }}" aria-label="Nota de 0 a 20" placeholder="Nota 0 a 20" class="campo w-32">
+<input name="comentario" maxlength="3000" value="{{ e.comentario or '' }}" aria-label="Comentario" placeholder="Observaciones" class="campo flex-1 min-w-0"><button class="btn">Guardar nota</button></form>{% endif %}
+<div class="flex flex-wrap gap-3 items-center border-t pt-3">
+<form method="post" action="/entregables/{{ e.id }}/plazo" class="flex flex-wrap gap-2">{{ tk() }}<input type="datetime-local" name="plazo" min="{{ ahora }}" required aria-label="Nuevo plazo" class="campo"><button class="btn">Cambiar plazo</button></form>
+<form method="post" action="/entregables/{{ e.id }}/eliminar" class="ml-auto" onsubmit="return confirm('¿Eliminar este entregable y su archivo?')">{{ tk() }}<button class="font-bold underline p-2">Eliminar</button></form></div>
+{% endif %}
+</article>
+{% endfor %}
+{% else %}<p class="caja">{{ 'Todavía no has solicitado entregables.' if profe else 'Ningún especialista te ha solicitado entregables todavía.' }}</p>
+{% endfor %}
+</main></body></html>
