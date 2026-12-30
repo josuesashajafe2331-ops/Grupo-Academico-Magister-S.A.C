@@ -1,0 +1,6 @@
+<details class="relative text-sm">
+<summary class="cursor-pointer list-none px-3 py-2 rounded-xl border border-[#D4A017] text-[#D4A017] font-bold max-w-[11rem] truncate">{{ g.user.nombre }} ▾</summary>
+<div class="absolute right-0 mt-2 w-44 rounded-xl bg-white shadow-xl border p-2 z-50 text-slate-800">
+<a href="/panel" class="block px-3 py-2 rounded-lg hover:bg-slate-100 font-semibold">Panel</a>
+<form method="post" action="/salir"><input type="hidden" name="token" value="{{ session.token }}"><button class="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 text-red-700 font-semibold">Cerrar sesión</button></form>
+</div></details>

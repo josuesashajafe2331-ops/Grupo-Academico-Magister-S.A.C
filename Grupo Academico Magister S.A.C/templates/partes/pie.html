@@ -1,0 +1,56 @@
+{% if request.path == "/" %}<iframe title="Mapa" src="https://maps.google.com/maps?q=Jr.%20Carabaya%201128%2C%20Cercado%20de%20Lima%2C%20Lima%2C%20Per%C3%BA&z=17&output=embed" class="block w-full h-72 border-0" loading="lazy"></iframe>{% endif %}
+<footer id="contacto" class="bg-magister-dark text-slate-300 pt-16 pb-10 border-t-4 border-magister-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- Columna 1: Marca -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-magister-gold flex items-center justify-center text-magister-blue">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <div class="flex flex-col"><span class="text-white font-extrabold text-sm sm:text-base leading-tight">Grupo Académico</span><span class="text-magister-gold font-bold text-xs sm:text-sm tracking-wide">Magister S.A.C.</span></div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Centro especializado en asesoría metodológica personalizada, acompañamiento de investigación y análisis estadístico para Pregrado y Posgrado en todo el Perú.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="/#inicio" class="hover:text-magister-gold transition-colors">Inicio</a></li>
+                        <li><a href="/asesoria" class="hover:text-magister-gold transition-colors">Asesoría</a></li>
+                        <li><a href="/indice" class="hover:text-magister-gold transition-colors">Índice</a></li>
+                        <li><a href="/contacto" class="hover:text-magister-gold transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto y Ubicación -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Ubicación y Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://www.google.com/maps/dir/?api=1&destination=Jr.%20Carabaya%201128%2C%20Cercado%20de%20Lima%2C%20Lima%2C%20Per%C3%BA" target="_blank" rel="noopener" class="flex items-start gap-3 hover:text-magister-gold"><i class="fa-solid fa-location-dot text-magister-gold mt-1"></i><span>Jr. Carabaya N° 1128 – Of. 215,<br>Cercado de Lima, Perú</span></a></li>
+
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-magister-gold"></i><a href="mailto:estudioacademiamagister@gmail.com" class="hover:text-magister-gold transition-colors break-all">estudioacademiamagister@gmail.com</a></li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            <a href="https://wa.me/51999999999?text=Hola%20Grupo%20Acad%C3%A9mico%2C%20solicito%20informaci%C3%B3n." target="_blank" class="hover:text-emerald-400 transition-colors font-semibold">Atención directa por WhatsApp</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-slate-500">
+                <p>&copy; 2026 Grupo Académico Magister S.A.C. Todos los derechos reservados. | Asesoría Metodológica y Acompañamiento de Investigación.</p>
+            </div>
+        </div>
+    </footer>
+        <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/51999999999?text=Hola%20Grupo%20Acad%C3%A9mico%2C%20deseo%20una%20evaluaci%C3%B3n%20gratuita."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
