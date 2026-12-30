@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="es"><head>{% set titulo = "Mi panel | Grupo Académico Magister S.A.C." %}{% include "partes/head.html" %}
+<script src="{{ url_for('static', filename='chat.js') }}" defer></script></head>
+<body class="panel font-sans bg-slate-100 text-slate-800">
+{% include "partes/cabecera.html" %}
+<main class="max-w-7xl mx-auto px-4 pt-28 pb-12 space-y-4">
+{% if u.rol=='admin' %}
+<h1 class="text-2xl font-extrabold text-[#0F2547]">Panel de administración</h1>
+<nav aria-label="Secciones" class="grid grid-cols-2 gap-3">{% for k,n in [('dudas','Dudas'),('permisos','Permisos')] %}
+<a href="/panel?v={{ k }}" class="tab {{ 'activa' if vista==k }}" {% if vista==k %}aria-current="page"{% endif %}>{{ n }} (<span data-cuenta="{{ k }}">{{ cuentas[k] }}</span>)</a>{% endfor %}</nav>
+<h2 class="seccion">{{ 'Solicitudes de especialistas' if vista=='permisos' else 'Consultas recibidas' }}</h2>
+{% else %}
+<div><h1 class="text-2xl font-extrabold text-[#0F2547]">Hola, {{ u.nombre }}</h1><p class="text-slate-600">Panel de {{ u.rol }}</p></div>
+{% if u.rol=='estudiante' or u.aprobado %}<a href="/entregables" class="tab">{{ 'Entregables y notas de mis estudiantes' if u.rol=='especialista' else 'Mis entregables y notas' }}</a>{% endif %}
+<h2 class="seccion">Mis chats con la administración</h2>
+{% endif %}
+{% if especialistas %}<div class="caja space-y-2"><h3 class="font-bold">Especialistas aprobados</h3>{% for e in especialistas %}
+<form method="post" action="/especialista/{{ e.id }}/quitar" class="flex flex-wrap justify-between gap-2 items-center" onsubmit="return confirm('¿Quitar el permiso de especialista?')"><input type="hidden" name="token" value="{{ token }}"><span>{{ e.nombre }} ({{ e.correo }})</span><button class="btn">Quitar permiso</button></form>{% endfor %}</div>{% endif %}
+<p id="aviso" role="status" class="text-red-700 font-bold"></p>
+<div id="chats" class="space-y-3" data-vista="{{ vista }}">{% include "partes/chats.html" %}</div>
+</main></body></html>
