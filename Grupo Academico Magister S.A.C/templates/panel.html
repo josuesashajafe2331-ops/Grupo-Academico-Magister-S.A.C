@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head>{% set titulo = "Mi panel | Grupo Académico Magister S.A.C." %}{% include "partes/head.html" %}
+<script src="{{ url_for('static', filename='chat.js') }}" defer></script></head>
+<body class="panel font-sans bg-slate-100 text-slate-800">
+{% include "partes/cabecera.html" %}
+<main class="max-w-7xl mx-auto px-4 pt-28 pb-12 space-y-4">
+{% if u.rol=='admin' %}
+<h1 class="text-2xl font-extrabold text-[#0F2547]">Panel de administración</h1>
+<nav aria-label="Secciones" class="grid grid-cols-2 gap-3">{% for k,n in [('dudas','Dudas'),('permisos','Permisos')] %}
+<a href="/panel?v={{ k }}" class="tab {{ 'activa' if vista==k }}" {% if vista==k %}aria-current="page"{% endif %}>{{ n }} (<span data-cuenta="{{ k }}">{{ cuentas[k] }}</span>)</a>{% endfor %}</nav>
+<h2 class="seccion">{{ 'Solicitudes de especialistas' if vista=='permisos' else 'Consultas recibidas' }}</h2>
+{% else %}
+<div><h1 class="text-2xl font-extrabold text-[#0F2547]">Hola, {{ u.nombre }}</h1><p class="text-slate-600">Panel de {{ u.rol }}</p></div>
+<details class="caja" id="nuevo"><summary class="cursor-pointer font-bold">Crear una nueva duda</summary>
+<form method="post" action="/chat/nuevo" class="space-y-3 mt-3" data-chat><input type="hidden" name="token" value="{{ token }}">
+<input name="asunto" data-k="asunto" required maxlength="120" aria-label="Asunto" placeholder="Asunto" class="campo w-full">
+<textarea name="texto" data-k="nuevo" required maxlength="3000" rows="3" aria-label="Mensaje" placeholder="Escribe tu duda" class="campo w-full"></textarea>
+<button class="btn">Abrir chat</button></form></details>
+<h2 class="seccion">Mis chats con la administración</h2>
+{% endif %}
+<p id="aviso" role="status" class="text-red-700 font-bold"></p>
+<div id="chats" class="space-y-3" data-vista="{{ vista }}">{% include "partes/chats.html" %}</div>
+</main></body></html>
