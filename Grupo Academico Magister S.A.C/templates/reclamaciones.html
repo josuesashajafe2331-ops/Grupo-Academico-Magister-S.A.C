@@ -1,0 +1,17 @@
+{% extends "base_legal.html" %}
+{% block titulo %}Libro de reclamaciones{% endblock %}
+{% block cuerpo %}
+<p class="text-sm">Conforme al Código de Protección y Defensa del Consumidor. {{ empresa.razon }}{% if empresa.ruc %} RUC {{ empresa.ruc }}.{% endif %}<br>{{ empresa.direccion }}.</p>
+<p class="text-sm p-4 rounded-xl bg-slate-50"><b>Reclamo:</b> disconformidad con el producto o servicio. <b>Queja:</b> malestar con la atención, no relacionado con el producto o servicio.</p>
+{% if error %}<p role="alert" class="p-4 rounded-xl bg-red-50 text-red-800">{{ error }}</p>{% endif %}
+<form method="post" class="space-y-4">
+<input type="hidden" name="token" value="{{ token }}"><input name="website" class="hidden" tabindex="-1" autocomplete="off">
+{% set caja = "mt-1 w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-magister-gold outline-none bg-white" %}
+{% for c, etiqueta, tipo, obligatorio in campos %}<label class="block text-sm font-medium text-magister-blue">{{ etiqueta }}{% if obligatorio %} *{% endif %}
+{% if tipo == "area" %}<textarea name="{{ c }}" rows="4" maxlength="1500" required class="{{ caja }}">{{ request.form.get(c, "") }}</textarea>
+{% elif tipo is string %}<input name="{{ c }}" type="{{ tipo }}" maxlength="200" {% if obligatorio %}required{% endif %} value="{{ request.form.get(c, '') }}" class="{{ caja }}">
+{% else %}<select name="{{ c }}" class="{{ caja }}">{% for o in tipo %}<option {% if request.form.get(c) == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select>{% endif %}</label>{% endfor %}
+<label class="flex gap-2 text-sm"><input type="checkbox" name="acepto" required><span>Declaro que los datos son verdaderos y acepto la <a href="/privacidad" target="_blank" class="underline">política de privacidad</a>.</span></label>
+<p class="text-xs text-slate-600">Responderemos en un plazo no mayor a 15 días hábiles, improrrogable. Presentar un reclamo no impide acudir a otras vías de solución ni es requisito previo para denunciar ante Indecopi.</p>
+<button class="w-full bg-magister-blue hover:bg-magister-light text-white font-bold py-3.5 rounded-xl">Enviar hoja de reclamación</button>
+</form>{% endblock %}
